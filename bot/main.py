@@ -111,7 +111,14 @@ def main(argv: list[str] | None = None) -> int:
         print(msg)
         return 0
 
-    payload = build_discord_payload(summary, state, cfg, dry_run=args.dry_run)
+    mention_override = os.environ.get("DISCORD_MENTION")
+    payload = build_discord_payload(
+        summary,
+        state,
+        cfg,
+        dry_run=args.dry_run,
+        mention_override=mention_override,
+    )
     send_discord_webhook(webhook_url, payload)
     print("[INFO] Discord notification sent successfully.")
     return 0

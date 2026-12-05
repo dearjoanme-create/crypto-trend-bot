@@ -31,6 +31,7 @@
 1. 前往 Repo 的 **Settings → Secrets and variables → Actions → New repository secret**：
    - Name: `DISCORD_WEBHOOK_URL`
    - Secret: 貼上你的 Discord 頻道 Webhook URL
+   - （選填）如需自訂進出場 `@` 標記對象，可在 **Variables** 新增 `DISCORD_MENTION`（例如 `@here`、`<@你的Discord使用者ID>`，或 `none` 關閉）；未設定時預設於開空／平空／熔斷時標記 `@everyone`，無交易日常報告不標記。
 2. 排程於 [`.github/workflows/daily-bot.yml`](.github/workflows/daily-bot.yml) 設定為：
    - `cron: '5 0 * * *'`（每天 **台灣時間 08:05** / UTC 00:05）
 3. 也可在 GitHub Actions 頁面手動點選 **Run workflow**：

@@ -29,16 +29,59 @@ def _truncate(text: str, limit: int = 1024) -> str:
     return text[: limit - 4] + "\n..."
 
 
+def _resolve_mention(config_mention: str, override: str | None) -> str:
+    if override is not None:
+        cleaned = override.strip()
+        if cleaned.lower() in {"none", "off", "false"}:
+            return ""
+        if cleaned:
+            return cleaned
+    default = config_mention.strip()
+    if default.lower() in {"none", "off", "false"}:
+        return ""
+    return default
+
+
+def _build_trade_mention_content(
+    summary: DailySummary,
+    mention: str,
+    dry_run: bool,
+) -> str:
+    has_cb = any(a.action == "CIRCUIT_BREAKER" for a in summary.actions)
+    closes = [
+        a.symbol.replace("USDT", "")
+        for a in summary.actions
+        if a.action == "CLOSE_SHORT"
+    ]
+    opens = [
+        a.symbol.replace("USDT", "")
+        for a in summary.actions
+        if a.action == "OPEN_SHORT"
+    ]
+    parts: list[str] = []
+    if has_cb:
+        parts.append("🚨 熔斷觸發")
+    if closes:
+        parts.append(f"平空 {', '.join(closes)}")
+    if opens:
+        parts.append(f"開空 {', '.join(opens)}")
+
+    prefix = "[DRY-RUN] " if dry_run else ""
+    detail = "｜".join(parts) if parts else "交易異動"
+    return f"{prefix}{mention} 📢 進出場提醒：{detail}"
+
+
 def build_discord_payload(
     summary: DailySummary,
     state: PortfolioState,
     cfg: BotConfig,
     dry_run: bool = False,
+    mention_override: str | None = None,
 ) -> dict:
     tz = ZoneInfo(cfg.timezone)
     now_local = datetime.now(tz).strftime("%Y-%m-%d %H:%M %Z")
 
-    has_trade_action = any(
+    has_trade_action = (not summary.skipped_duplicate) and any(
         a.action in {"OPEN_SHORT", "CLOSE_SHORT", "CIRCUIT_BREAKER"}
         for a in summary.actions
     )
@@ -171,10 +214,17 @@ def build_discord_payload(
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 
-    return {
+    payload: dict = {
         "username": "Crypto Trend Bot",
         "embeds": [embed],
+        "allowed_mentions": {"parse": []},
     }
+    if has_trade_action:
+        mention = _resolve_mention(cfg.notifications.trade_mention, mention_override)
+        if mention:
+            payload["content"] = _build_trade_mention_content(summary, mention, dry_run)
+            payload["allowed_mentions"] = {"parse": ["everyone", "users", "roles"]}
+    return payload
 
 
 def send_discord_webhook(webhook_url: str, payload: dict, timeout: int = 15) -> None:

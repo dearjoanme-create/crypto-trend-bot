@@ -31,6 +31,11 @@ class ExecutionConfig:
 
 
 @dataclass(frozen=True)
+class NotificationConfig:
+    trade_mention: str = "@everyone"
+
+
+@dataclass(frozen=True)
 class BotConfig:
     strategy_name: str
     symbols: tuple[str, ...]
@@ -41,6 +46,7 @@ class BotConfig:
     risk: RiskConfig
     execution: ExecutionConfig
     timezone: str = "Asia/Taipei"
+    notifications: NotificationConfig = NotificationConfig()
 
     @classmethod
     def from_file(cls, path: str | Path) -> "BotConfig":
@@ -48,6 +54,7 @@ class BotConfig:
         ind = raw.get("indicators", {})
         risk = raw.get("risk", {})
         exe = raw.get("execution", {})
+        notif = raw.get("notifications", {})
         return cls(
             strategy_name=raw.get(
                 "strategy_name",
@@ -79,4 +86,7 @@ class BotConfig:
                 slippage_rate=float(exe.get("slippage_rate", 0.0005)),
             ),
             timezone=raw.get("timezone", "Asia/Taipei"),
+            notifications=NotificationConfig(
+                trade_mention=str(notif.get("trade_mention", "@everyone")).strip(),
+            ),
         )
