@@ -1,0 +1,32 @@
+{
+  "strategy_name": "BTC+ETH+SOL+XRP 日線順勢做空模擬盤（穩健版）",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ],
+  "timeframe": "1d",
+  "lookback_candles": 200,
+  "initial_capital_usdt": 10000.0,
+  "indicators": {
+    "donchian_entry_period": 20,
+    "donchian_exit_period": 10,
+    "ema_fast_period": 20,
+    "ema_slow_period": 50,
+    "atr_period": 14,
+    "atr_stop_multiplier": 3.0
+  },
+  "risk": {
+    "risk_per_trade_pct": 0.015,
+    "max_total_risk_pct": 0.06,
+    "max_total_leverage": 1.0,
+    "circuit_breaker_drawdown_pct": 0.15,
+    "min_notional_usdt": 10.0
+  },
+  "execution": {
+    "fee_rate": 0.0005,
+    "slippage_rate": 0.0005
+  },
+  "timezone": "Asia/Taipei"
+}
