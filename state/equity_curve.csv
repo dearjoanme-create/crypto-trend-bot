@@ -1,0 +1,2 @@
+date,cash,unrealized_pnl,equity,peak_equity,drawdown_pct,total_return_pct,open_positions,gross_notional,gross_leverage,open_risk_usdt,open_risk_pct,circuit_breaker_active
+2026-12-05,10000.0000,0.0000,10000.0000,10000.0000,0.0000,0.0000,0,0.0000,0.0000,0.0000,0.0000,false
