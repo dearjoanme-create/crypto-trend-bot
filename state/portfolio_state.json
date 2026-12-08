@@ -2,7 +2,7 @@
   "initial_capital": 10000.0,
   "cash": 10000.0,
   "peak_equity": 10000.0,
-  "last_processed_date": "2026-12-05",
+  "last_processed_date": "2026-12-07",
   "circuit_breaker_active": false,
   "circuit_breaker_triggered_date": null,
   "circuit_breaker_drawdown_pct": null,
