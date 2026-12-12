@@ -1,9 +1,9 @@
-name: Daily Crypto Trend Bot (TW 08:05)
+name: Daily Crypto Trend Bot (TW 08:17)
 
 on:
   schedule:
-    # UTC 00:05 = Asia/Taipei (UTC+8) 08:05 every day
-    - cron: '5 0 * * *'
+    # UTC 00:17 = Asia/Taipei (UTC+8) 08:17 every day (off-peak vs 00:00/00:05 UTC)
+    - cron: '17 0 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -70,4 +70,5 @@ jobs:
           fi
           DATE_UTC=$(date -u +%Y-%m-%d)
           git commit -m "chore(state): update daily paper trading state (${DATE_UTC})"
+          git pull --rebase origin main
           git push

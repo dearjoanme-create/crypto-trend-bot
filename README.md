@@ -2,7 +2,7 @@
 
 **BTC + ETH + SOL + XRP 四幣共享資金池・日線順勢做空模擬盤（穩健版）**
 
-每日於台灣時間 `08:05`（UTC `00:05`，日線收盤後 5 分鐘）透過 GitHub Actions 自動抓取已收盤日線資料、更新共享資金池模擬盤狀態與交易紀錄，並推播報告至 Discord。
+每日於台灣時間 `08:17`（UTC `00:17`，避開 `00:00`/`00:05` 整點尖峰）透過 GitHub Actions 自動抓取已收盤日線資料、更新共享資金池模擬盤狀態與交易紀錄（若某日排程失敗，下次執行會自動補結算缺漏日線），並推播報告至 Discord。
 
 ---
 
@@ -33,7 +33,7 @@
    - Secret: 貼上你的 Discord 頻道 Webhook URL
    - （選填）如需自訂進出場 `@` 標記對象，可在 **Variables** 新增 `DISCORD_MENTION`（例如 `@here`、`<@你的Discord使用者ID>`，或 `none` 關閉）；未設定時預設於開空／平空／熔斷時標記 `@everyone`，無交易日常報告不標記。
 2. 排程於 [`.github/workflows/daily-bot.yml`](.github/workflows/daily-bot.yml) 設定為：
-   - `cron: '5 0 * * *'`（每天 **台灣時間 08:05** / UTC 00:05）
+   - `cron: '17 0 * * *'`（每天 **台灣時間 08:17** / UTC 00:17，避開 `00:00`/`00:05` 整點排隊尖峰）
 3. 也可在 GitHub Actions 頁面手動點選 **Run workflow**：
    - `dry_run = true`：僅試跑並推播（不寫入 `state/` commit）
    - `reset_circuit_breaker = true`：手動解除熔斷並以當前權益重設最高權益基準
